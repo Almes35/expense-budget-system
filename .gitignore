@@ -1,0 +1,13 @@
+# dependencies (recreated by "npm install")
+node_modules/
+
+# local settings and passwords
+.env
+
+# SQL Server backups
+*.bak
+
+# editor and system files
+.vscode/
+.DS_Store
+Thumbs.db

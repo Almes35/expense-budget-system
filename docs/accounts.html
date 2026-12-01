@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accounts and categories - Expense Budget Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="accounts">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1>Accounts and categories</h1>
+          <p>Where your money is kept, and how you group it.</p>
+        </div>
+      </header>
+
+      <div class="grid two">
+        <section class="panel">
+          <h2>Accounts</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Account</th><th>Type</th><th class="num">Balance</th></tr></thead>
+              <tbody id="account-rows"></tbody>
+              <tfoot><tr><td colspan="2">Total</td><td class="num money" id="account-total"></td></tr></tfoot>
+            </table>
+          </div>
+          <p class="sql-note">Balances are never typed in: the trigger <code>trg_UpdateBalance</code> changes them when a transaction is saved.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Move money between accounts</h2>
+          <form class="fields" id="transfer-form" novalidate>
+            <label>From
+              <select name="fromAccountId" required></select>
+            </label>
+            <label>To
+              <select name="toAccountId" required></select>
+            </label>
+            <label>Amount
+              <input type="number" name="amount" min="0.01" step="0.01" inputmode="decimal" required>
+            </label>
+            <label>Note (optional)
+              <input type="text" name="note" maxlength="200">
+            </label>
+            <button type="submit">Transfer money</button>
+          </form>
+          <p class="sql-note">One ACID transaction in <code>usp_TransferFunds</code>: both accounts change, or neither does.</p>
+        </section>
+      </div>
+
+      <div class="grid two" style="margin-top:18px">
+        <section class="panel">
+          <h2>Add an account</h2>
+          <form class="fields" id="account-form" novalidate>
+            <label>Name
+              <input type="text" name="accountName" maxlength="60" required>
+            </label>
+            <label>Type
+              <select name="accountType">
+                <option>Bank</option>
+                <option>Cash</option>
+                <option>Wallet</option>
+              </select>
+            </label>
+            <label>Opening balance
+              <input type="number" name="openingBalance" min="0" step="0.01" value="0" inputmode="decimal">
+            </label>
+            <button type="submit">Add account</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Categories</h2>
+          <p class="muted small">Expense categories</p>
+          <ul class="chips" id="expense-chips"></ul>
+          <p class="muted small">Income categories</p>
+          <ul class="chips" id="income-chips"></ul>
+          <form class="fields" id="category-form" novalidate>
+            <label>New category
+              <input type="text" name="categoryName" maxlength="60" required>
+            </label>
+            <label>Type
+              <select name="categoryType">
+                <option>Expense</option>
+                <option>Income</option>
+              </select>
+            </label>
+            <button type="submit">Add category</button>
+          </form>
+          <p class="sql-note">A category already used by a transaction or budget cannot be deleted (referential integrity).</p>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/accounts.js"></script>
+</body>
+</html>

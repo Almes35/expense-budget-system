@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - Expense Budget Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth">
+    <section class="auth-side">
+      <div>
+        <h1>Every rupee in, every rupee out, on one ledger.</h1>
+        <p>Record income and expenses, set a monthly limit for each category, and get a warning before you overspend.</p>
+      </div>
+      <table class="sample-ledger" aria-hidden="true">
+        <tr><td>1 Nov</td><td>Salary</td><td>85,000</td></tr>
+        <tr><td>5 Nov</td><td>Bills</td><td>-8,300</td></tr>
+        <tr><td>12 Nov</td><td>Food</td><td>-1,350</td></tr>
+        <tr><td></td><td>Balance</td><td>75,350</td></tr>
+      </table>
+    </section>
+
+    <main class="auth-main">
+      <div class="auth-card">
+
+        <div id="login-view">
+          <h2>Log in</h2>
+          <p class="muted">Use the email and password of your account.</p>
+          <form id="login-form" novalidate>
+            <label>Email
+              <input type="email" name="email" autocomplete="username" required>
+            </label>
+            <label>Password
+              <input type="password" name="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit">Log in</button>
+            <p class="form-message" id="login-message" role="alert"></p>
+          </form>
+          <p class="auth-switch">No account yet? <button type="button" class="link" id="show-register">Create an account</button></p>
+
+          <div class="demo-box">
+            A sample account with six months of data is created by <strong>05_seed_data.sql</strong>.
+            <br>
+            <button type="button" class="quiet" id="use-demo">Fill in the demo account</button>
+          </div>
+        </div>
+
+        <div id="register-view" class="hidden">
+          <h2>Create an account</h2>
+          <p class="muted">You start with a Cash account and ten ready-made categories.</p>
+          <form id="register-form" novalidate>
+            <label>Full name
+              <input type="text" name="fullName" autocomplete="name" maxlength="100" required>
+            </label>
+            <label>Email
+              <input type="email" name="email" autocomplete="username" maxlength="150" required>
+            </label>
+            <label>Password (at least 8 characters)
+              <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+            </label>
+            <label>Repeat password
+              <input type="password" name="confirm" autocomplete="new-password" required>
+            </label>
+            <button type="submit">Create account</button>
+            <p class="form-message" id="register-message" role="alert"></p>
+          </form>
+          <p class="auth-switch">Already registered? <button type="button" class="link" id="show-login">Log in</button></p>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

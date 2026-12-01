@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports - Expense Budget Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="reports">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1>Reports</h1>
+          <p id="page-sub"></p>
+        </div>
+        <label>Month
+          <input type="month" id="month-picker">
+        </label>
+      </header>
+
+      <div class="grid three">
+        <div class="panel stat"><span class="label">Income</span><span class="value money in" id="r-income">&nbsp;</span></div>
+        <div class="panel stat"><span class="label">Expenses</span><span class="value money out" id="r-expense">&nbsp;</span></div>
+        <div class="panel stat"><span class="label">Saved</span><span class="value" id="r-saved">&nbsp;</span></div>
+      </div>
+
+      <div class="grid two" style="margin-top:18px">
+        <section class="panel">
+          <h2>Expense categories, ranked</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Rank</th><th>Category</th><th class="num">Spent</th><th class="num">Share</th><th></th></tr></thead>
+              <tbody id="rank-rows"></tbody>
+            </table>
+          </div>
+          <p class="empty hidden" id="rank-empty">No expenses in this month.</p>
+          <p class="sql-note">Ranked with <code>RANK() OVER</code> in <code>usp_GetMonthlyReport</code>.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Income by source</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Category</th><th class="num">Entries</th><th class="num">Income</th></tr></thead>
+              <tbody id="income-rows"></tbody>
+            </table>
+          </div>
+          <p class="empty hidden" id="income-empty">No income in this month.</p>
+        </section>
+      </div>
+
+      <section class="panel" style="margin-top:18px">
+        <h2>Spending day by day</h2>
+        <div class="chart-box tall"><canvas id="daily-chart"></canvas></div>
+        <p class="empty hidden" id="daily-empty">No expenses in this month.</p>
+        <p class="sql-note">The line is a running total: <code>SUM(...) OVER (ORDER BY TransactionDate)</code>.</p>
+      </section>
+
+      <section class="panel" style="margin-top:18px">
+        <h2>Month by month</h2>
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead><tr><th>Month</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Saved</th><th class="num">Expenses vs previous month</th></tr></thead>
+            <tbody id="trend-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty hidden" id="trend-empty">No transactions yet.</p>
+        <p class="sql-note">The last column compares each month with the one before it using <code>LAG() OVER</code> in <code>usp_GetSpendingTrend</code>.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

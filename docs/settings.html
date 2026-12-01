@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings - Expense Budget Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="settings">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1>Settings</h1>
+          <p>Your profile and password.</p>
+        </div>
+      </header>
+
+      <div class="grid two">
+        <section class="panel">
+          <h2>Profile</h2>
+          <table>
+            <tbody>
+              <tr><td class="muted">Name</td><td id="p-name"></td></tr>
+              <tr><td class="muted">Email</td><td id="p-email"></td></tr>
+              <tr><td class="muted">Member since</td><td id="p-since"></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="panel">
+          <h2>Change password</h2>
+          <form id="password-form" class="fields" style="grid-template-columns:1fr" novalidate>
+            <label>Current password
+              <input type="password" name="currentPassword" autocomplete="current-password" required>
+            </label>
+            <label>New password (at least 8 characters)
+              <input type="password" name="newPassword" autocomplete="new-password" minlength="8" maxlength="72" required>
+            </label>
+            <label>Repeat new password
+              <input type="password" name="confirm" autocomplete="new-password" required>
+            </label>
+            <button type="submit">Change password</button>
+          </form>
+          <p class="sql-note">Only a bcrypt hash of the password is stored in the Users table.</p>
+        </section>
+      </div>
+
+      <section class="panel" style="margin-top:18px">
+        <h2>Connection</h2>
+        <table>
+          <tbody>
+            <tr><td class="muted">API address</td><td id="c-api"></td></tr>
+            <tr><td class="muted">API</td><td id="c-api-status">Checking...</td></tr>
+            <tr><td class="muted">SQL Server</td><td id="c-db-status">Checking...</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

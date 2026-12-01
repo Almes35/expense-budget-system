@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions - Expense Budget Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="transactions">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1>Transactions</h1>
+          <p>Record income and expenses, then edit or remove them.</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>Add a transaction</h2>
+        <form class="fields" id="add-form" novalidate>
+          <div>
+            <label id="type-label">Type</label>
+            <div class="segmented" role="radiogroup" aria-labelledby="type-label">
+              <label><input type="radio" name="transactionType" value="Expense" checked><span>Expense</span></label>
+              <label><input type="radio" name="transactionType" value="Income"><span>Income</span></label>
+            </div>
+          </div>
+          <label>Date
+            <input type="date" name="transactionDate" required>
+          </label>
+          <label>Account
+            <select name="accountId" required></select>
+          </label>
+          <label>Category
+            <select name="categoryId" required></select>
+          </label>
+          <label>Amount
+            <input type="number" name="amount" min="0.01" step="0.01" inputmode="decimal" required>
+          </label>
+          <label class="wide">Note (optional)
+            <input type="text" name="note" maxlength="200">
+          </label>
+          <button type="submit">Add transaction</button>
+        </form>
+        <p class="sql-note">Saved by <code>usp_AddTransaction</code>. Three triggers then update the account balance, check the budget and keep the history.</p>
+      </section>
+
+      <section class="panel" style="margin-top:18px">
+        <div class="panel-head">
+          <h2 id="list-title">Transactions</h2>
+          <span class="muted small" id="list-total"></span>
+        </div>
+        <form class="fields" id="filter-form" style="margin-bottom:14px">
+          <label>Month
+            <input type="month" name="month">
+          </label>
+          <label>Type
+            <select name="type">
+              <option value="">All types</option>
+              <option value="Expense">Expenses</option>
+              <option value="Income">Income</option>
+              <option value="Transfer">Transfers</option>
+            </select>
+          </label>
+          <label>Category
+            <select name="categoryId"></select>
+          </label>
+          <label>Account
+            <select name="accountId"></select>
+          </label>
+        </form>
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead><tr><th>Date</th><th>Details</th><th>Account</th><th class="num">Amount</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="empty hidden" id="rows-empty">No transactions match these filters.</p>
+      </section>
+
+      <dialog id="edit-dialog" aria-labelledby="edit-title">
+        <h2 id="edit-title">Edit transaction</h2>
+        <form class="fields" id="edit-form" novalidate>
+          <label>Date
+            <input type="date" name="transactionDate" required>
+          </label>
+          <label>Amount
+            <input type="number" name="amount" min="0.01" step="0.01" inputmode="decimal" required>
+          </label>
+          <label class="wide">Category
+            <select name="categoryId" required></select>
+          </label>
+          <label class="wide">Note
+            <input type="text" name="note" maxlength="200">
+          </label>
+          <p class="sql-note" style="grid-column:1/-1;margin:0">If this transaction is changed somewhere else while this box is open, your save is refused (row version check in <code>usp_UpdateTransaction</code>).</p>
+          <div class="dialog-actions">
+            <button type="button" class="quiet" id="edit-cancel">Cancel</button>
+            <button type="submit">Save changes</button>
+          </div>
+        </form>
+      </dialog>
+
+    </main>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

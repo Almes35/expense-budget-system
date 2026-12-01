@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budgets and alerts - Expense Budget Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="budgets">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1>Budgets and alerts</h1>
+          <p>Set a monthly limit for each expense category.</p>
+        </div>
+      </header>
+
+      <div class="grid wide-left">
+        <div class="stack">
+          <section class="panel">
+            <h2>Set a budget</h2>
+            <form class="fields" id="budget-form" novalidate>
+              <label>Month
+                <input type="month" name="month" required>
+              </label>
+              <label>Category
+                <select name="categoryId" required></select>
+              </label>
+              <label>Monthly limit
+                <input type="number" name="limitAmount" min="1" step="0.01" inputmode="decimal" required>
+              </label>
+              <button type="submit">Save budget</button>
+            </form>
+            <p class="sql-note">Saved by <code>usp_SetBudget</code>. One budget per category and month is enforced by a unique constraint.</p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 id="budget-title">Budgets</h2>
+              <span class="muted small" id="budget-total"></span>
+            </div>
+            <div id="budget-list"></div>
+            <p class="empty hidden" id="budget-empty">No budgets for this month. Set one above.</p>
+            <p class="sql-note">Read from the view <code>vw_BudgetVsActual</code>.</p>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Alerts</h2>
+            <button type="button" class="quiet" id="mark-read">Mark all as read</button>
+          </div>
+          <div id="alert-list"></div>
+          <p class="empty hidden" id="alert-empty">No alerts. You get one when a budget reaches 80% and another when it is exceeded.</p>
+          <p class="sql-note">Written by the trigger <code>trg_CheckBudget</code> when an expense is saved.</p>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/budgets.js"></script>
+</body>
+</html>
